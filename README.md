@@ -19,7 +19,7 @@ Time-varying reproduction number ($R_t$) estimation for Kenya and cumulative inc
 ![Cumulative Mpox Incidence per 100,000 Population in East Africa](./east_africa_mpox_map-2.png?raw=true)
 
 ## Policy Brief
-⁠[Translating East Africa Mpox Surveillance into Health Technology Assessment (HTA) Priorities](https://github.com) - connects the Rt model and cross-border incidence map to an upstream HTA evaluation framework for Kenya (comparators, local cost inputs, DALYs averted, and sensitivity analysis).
+⁠(- [Translating East Africa Mpox Surveillance into Health Technology Assessment (HTA) Priorities](./HTA_POLICY_BRIEF.md)) - connects the Rt model and cross-border incidence map to an upstream HTA evaluation framework for Kenya (comparators, local cost inputs, DALYs averted, and sensitivity analysis).
 
 
 ## Methods
