@@ -13,7 +13,7 @@ Time-varying reproduction number ($R_t$) estimation for Kenya and cumulative inc
 ## Outputs
 
 ### Kenya Time-Varying Reproduction Number ($R_t$)
-![Kenya Mpox Estimated Rt](./kenya_mpox_rt_estimate-2.png?raw=true)
+![Kenya Mpox Estimated Rt](./kenya_mpox_rt_estimate-3.png?raw=true)
 
 Rt moved around 1 for most of the period. There was clear evidence of growth around the September 2025 peak: 1.51 (95% credible interval 1.24 to 1.80) for the 14 days ending 21 September 2025.
 
