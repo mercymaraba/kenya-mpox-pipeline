@@ -14,7 +14,6 @@ Time-varying reproduction number ($R_t$) estimation for Kenya and cumulative inc
 
 ### Kenya Time-Varying Reproduction Number ($R_t$)
 ![Kenya Mpox Estimated Rt (July 2024 – April 2026)](./kenya_mpox_rt_estimate-2.png?raw=true)
-
 ### East Africa Cumulative Incidence per 100,000
 ![Cumulative Mpox Incidence per 100,000 Population in East Africa](./east_africa_mpox_map-2.png?raw=true)
 
