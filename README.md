@@ -13,11 +13,10 @@ Time-varying reproduction number ($R_t$) estimation for Kenya and cumulative inc
 ## Outputs
 
 ### Kenya Time-Varying Reproduction Number ($R_t$)
-![Kenya Mpox Estimated Rt (July 2024 – April 2026)](./kenya_mpox_rt_estimate-2.png?raw=true)
+![Kenya Mpox Estimated Rt (July 2024 – April 2026)](https://githubusercontent.com)
 
 ### East Africa Cumulative Incidence per 100,000
-![Cumulative Mpox Incidence per 100,000 Population in East Africa](./east_africa_mpox_map-2.png?raw=true)
-
+![Cumulative Mpox Incidence per 100,000 Population in East Africa](https://githubusercontent.com)
 ## Methods
 - **Data source:** WHO / Our World in Data (`owid-monkeypox-data.csv`), filtered to `2024-07-01` through `2026-04-26` with continuous daily calendar padding for `EpiEstim`.
 - **$R_t$ estimation:** Parametric serial interval (`mean_si = 8.5` days, `std_si = 5.0` days) via `EpiEstim::estimate_R()`.
