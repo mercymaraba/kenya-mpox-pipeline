@@ -15,7 +15,7 @@ This brief synthesizes epidemiological modeling and burden-of-disease inputs fro
 Key Epidemiological Findings
 
 • Cross-border incidence gradient: Population-standardized mapping (east_africa_mpox_map-2.png) shows Uganda carrying roughly 8.6 times Kenya's cumulative incidence per 100,000 and 38.7 times Tanzania's, highlighting the importance of border-corridor surveillance rather than uniform national deployment.
-• Transmission momentum (\(R_{t}\)): Using the Cori renewal-equation framework in EpiEstim (parametric serial interval: mean = 8.5 days, SD = 5.0 days) on zero-padded daily counts (kenya_mpox_rt_estimate-2.png), Kenya's \(R_{t}\) oscillated around the epidemic threshold of \(R_t = 1.0\), signaling intermittent clusters where rapid case detection can interrupt onward spread.
+• Transmission momentum (\(R_{t}\)): Using the Cori renewal-equation framework in EpiEstim (parametric serial interval: mean = 8.5 days, SD = 5.0 days) on weekly totals shared equally across days, with a 14-day sliding window (kenya_mpox_rt_estimate-2.png), Kenya's \(R_{t}\) oscillated around the epidemic threshold of \(R_t = 1.0\), signaling intermittent clusters where rapid case detection can interrupt onward spread.
 
 Recommended HTA Evaluation Framework for Kenya
 
