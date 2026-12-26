@@ -1,47 +1,29 @@
-# Kenya Mpox Outbreak Pipeline
+# East Africa Mpox Epidemiological Modeling & Spatial Visualization
 
-An end-to-end data pipeline and outbreak analysis of Kenya's mpox outbreak, which began in July 2024. It pulls WHO surveillance data, cleans it, stores it in a SQL database, analyses the outbreak and produces a short-term forecast, with a comparison against Uganda and Tanzania.
+Time-varying reproduction number ($R_t$) estimation for Kenya and cumulative incidence mapping across Kenya, Uganda, and Tanzania using WHO surveillance data via Our World in Data (`owid/monkeypox`, July 1, 2024 – April 26, 2026).
 
-## Pipeline
+## Key Cumulative Burden (July 2024 – April 2026)
 
-1. **Extract:** downloads WHO mpox surveillance data (published by Our World in Data) with Python.
-2. **Transform:** filters Kenya and neighbouring countries, checks for negative values and missing data, aggregates daily reports into weekly totals, and confirms the weekly totals match the reported cumulative count.
-3. **Load:** stores the cleaned weekly table in SQLite and uses SQL queries for monthly totals and peak weeks.
-4. **Analyse:** epidemic curve, 4-week rolling average, case fatality ratio and the recent weekly growth rate.
-5. **Forecast:** a log-linear trend fitted to the latest 8 weeks and projected 4 weeks ahead, tested first on 4 weeks of held-back data.
+| Country | Cumulative Cases | Population (Millions) | Incidence per 100k |
+| :--- | ---: | ---: | ---: |
+| Uganda | 8,512 | 50.0 | 17.02 |
+| Kenya | 1,112 | 56.4 | 1.97 |
+| Tanzania | 304 | 68.6 | 0.44 |
 
-## Key findings (data to 26 April 2026)
+## Outputs
 
-- Kenya reported **1,112 confirmed cases and 19 deaths**, a case fatality ratio of about **1.7%**.
-- Cases rose steadily through mid-2025 and **peaked in the week ending 21 September 2025** with 60 cases, then declined.
-- Uganda's outbreak peaked about **six months earlier** (March 2025) and was much larger relative to its population, while Kenya's wave came later and was smaller.
-- By April 2026, Kenya's cases were **roughly stable at around 5 per week**.
-- In the backtest, the forecast was off by an average of **2.2 cases per week**.
+### Kenya Time-Varying Reproduction Number ($R_t$)
+![Kenya Mpox Estimated Rt (July 2024 – April 2026)](kenya_mpox_rt_estimate-2.png)
 
-![Kenya mpox epidemic curve](kenya_mpox_epicurve.png)
+### East Africa Cumulative Incidence per 100,000
+![Cumulative Mpox Incidence per 100,000 Population in East Africa](east_africa_mpox_map-2.png)
 
-![Mpox in East Africa](east_africa_mpox_comparison.png)
+## Methods
+- **Data source:** WHO / Our World in Data (`owid-monkeypox-data.csv`), filtered to `2024-07-01` through `2026-04-26` with continuous daily calendar padding for `EpiEstim`.
+- **$R_t$ estimation:** Parametric serial interval (`mean_si = 8.5` days, `std_si = 5.0` days) via `EpiEstim::estimate_R()`.
+- **Spatial mapping:** Country boundaries from `rnaturalearth` (`scale = "medium"`) plotted with `sf` and `ggplot2`.
 
-## Limitations
-
-- The source dataset ends in April 2026. WHO AFRO situation reports show the outbreak continued, with 1,189 cumulative cases by mid-July 2026.
-- A log-linear trend is a simple short-term projection, not a transmission model. It does not account for vaccination, contact tracing, reporting delays or changes in testing.
-- Confirmed cases depend on testing capacity, so true infections are likely higher.
-
-Next steps would be to add county-level data, estimate the reproduction number (Rt), and compare the forecast with a compartmental (SEIR) model.
-
-## Tools
-
-Python, pandas, NumPy, requests, SQLite, scikit-learn, matplotlib
-
-## How to run
-
-Open `mpox_pipeline.py` in Google Colab or Jupyter and run each section in order. No API key is needed.
-
-## Data source
-
-World Health Organization mpox surveillance data, via Our World in Data: https://github.com/owid/monkeypox
-
-## Author
-
-Mercy Jerobon Maraba | [LinkedIn](https://linkedin.com/in/mercy-maraba)
+## Reproducing in Google Colab
+1. Switch the notebook runtime to **R** (**Runtime > Change runtime type > R**).
+2. Install prebuilt spatial and modeling binaries (`r-cran-sf`, `r-cran-rnaturalearth`, `r-cran-rnaturalearthdata`, `r-cran-scales`, `r-cran-epiestim`).
+3. Run `mpox_analysis.R` to regenerate the summary table and both PNG figures.
